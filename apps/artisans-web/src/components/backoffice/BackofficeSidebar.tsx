@@ -5,7 +5,7 @@ import {
   Database, BookOpen, Grid2X2, Tags, Sparkles,
   LayoutDashboard, TrendingUp, ShoppingCart, Users, Ticket, CreditCard,
   Palette, FileSearch, Layers, ChevronLeft, ChevronRight, ArrowLeft,
-  HeartPulse, Handshake,
+  HeartPulse, Handshake, QrCode,
   type LucideIcon,
 } from 'lucide-react';
 import { useBackofficeAccess, BackofficeSection } from '@/hooks/useBackofficeAccess';
@@ -74,6 +74,7 @@ const EXTRA_ITEMS: NavItem[] = [
   { label: 'Curaduría',        to: '/backoffice/curation',           section: 'curation',           icon: Sparkles        },
   { label: 'Analytics',        to: '/backoffice/analytics',          section: 'analytics',          icon: BarChart2       },
   { label: 'Envíos',           to: '/backoffice/envios',             section: 'envios',             icon: Package         },
+  { label: 'QR Addi',          to: '/backoffice/qr',                 section: 'qr',                 icon: QrCode          },
   { label: 'Sistema diseño',   to: '/backoffice/diseno',             section: 'diseno',             icon: Palette         },
   { label: 'Auditoría',        to: '/backoffice/auditoria',          section: 'auditoria',          icon: FileSearch      },
 ];
