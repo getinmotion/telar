@@ -37,7 +37,8 @@ export type BackofficeSection =
   | 'marketplace-health'
   | 'convenios'
   | 'comercial'
-  | 'curation';
+  | 'curation'
+  | 'qr';
 
 /**
  * Mapa de secciones a roles mínimos requeridos.
@@ -66,6 +67,7 @@ const SECTION_ROLES: Record<BackofficeSection, string[]> = {
   'marketplace-health': ['admin', 'super_admin', 'supervisor', 'admin_global'],
   convenios:            ['admin', 'super_admin', 'supervisor', 'admin_global'],
   comercial:            ['admin', 'super_admin', 'supervisor', 'admin_global'],
+  qr:                   ['admin', 'super_admin', 'supervisor', 'admin_global'],
 };
 
 // Roles granulares de Fase 3E
