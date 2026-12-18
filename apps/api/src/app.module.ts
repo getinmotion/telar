@@ -91,6 +91,7 @@ import { SuggestProductsDraftModule } from './resources/suggest-products-draft/s
 import { ProductIdentityModule } from './resources/product-identity/product-identity.module';
 import { UsersPassportModule } from './resources/users-passport/users-passport.module';
 import { PassportUserModule } from './resources/passport-user/passport-user.module';
+import { QrLinksModule } from './resources/qr-links/qr-links.module';
 
 @Module({
   imports: [
@@ -238,6 +239,7 @@ import { PassportUserModule } from './resources/passport-user/passport-user.modu
     ProductIdentityModule,
     UsersPassportModule,
     PassportUserModule,
+    QrLinksModule,
   ],
   controllers: [],
   providers: [],

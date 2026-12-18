@@ -1,0 +1,38 @@
+PLAN RÁPIDO · PASAPORTES ADDI
+
+Archivos
+- cp26_cacao_para_dos.html: certificado de Cacao para dos.
+- vj26_kit_viajero.html: certificado de Kit Viajero.
+Ambos son HTML autónomos, con estilos, ilustraciones y logotipo incorporados. No requieren librerías externas.
+
+Publicación sugerida
+1. Subir los dos HTML a rutas públicas HTTPS. Por ejemplo:
+   https://telar.co/pasaportes/addi/cacao-para-dos
+   https://telar.co/pasaportes/addi/kit-viajero
+   Son rutas propuestas: ajustarlas a la infraestructura real.
+2. Configurar redirecciones HTTP 302 en el servidor, con destino editable:
+   https://telar.co/q/cp26 -> Cacao para dos
+   https://telar.co/q/zr01 -> Cacao para dos
+   https://telar.co/q/zr02 -> Cacao para dos
+   https://telar.co/q/vj26 -> Kit Viajero
+   https://telar.co/q/vj01 -> Kit Viajero
+   https://telar.co/q/vj02 -> Kit Viajero
+3. Las rutas antiguas deben apuntar al mismo certificado que su ruta principal. No hace falta crear más certificados ni cambiar los QR impresos. Si aún no se puede publicar el HTML, configurar primero un destino provisional funcional.
+4. Registrar en el servidor código, fecha/hora, tipo de dispositivo y ciudad aproximada si está disponible. No almacenar IP. Tener en cuenta que una visita no equivale necesariamente a una persona ni a una caja.
+5. Abrir las seis rutas y comprobar respuesta 302 y destino correcto. Probar un QR impreso en iPhone y Android.
+
+Seguimiento
+https://docs.google.com/spreadsheets/d/1Q8DJ6Fd0oZOxJZTeZ9icYFRhwt95gFtZLqNJsQCBRPo/edit
+Los identificadores individuales TL·CP26·01–81 y TL·VJ26·01–21 se llevan aparte. Estos HTML no activan códigos individuales ni actualizan la hoja; esa integración se puede añadir después.
+
+Revisión de contenido · Manuela
+- Confirmar el municipio de Centro Artesanal Chipuelo Oriente (se recibió El Guamo, Tolima).
+- Confirmar nombres, técnicas, fotografías y enlaces de perfil de Zurych, Kogui y Taller BN antes de ampliar las páginas.
+- Las preparaciones son sugerencias generales; reemplazarlas por las instrucciones de Zurych cuando estén disponibles.
+- El Kit Viajero no incluye afirmaciones médicas sobre la lavanda.
+- Sustituir las ilustraciones editoriales por fotografías autorizadas si se desea.
+
+Enlaces de referencia
+https://telar.co/artesano/centro-artesanal-chipuelo-oriente
+https://telar.co/
+https://www.telar.la/

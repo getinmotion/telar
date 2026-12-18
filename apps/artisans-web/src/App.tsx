@@ -81,6 +81,9 @@ const BackofficeCuponesPage_lazy = lazy(
 const BackofficeAuditoriaPage_lazy = lazy(
   () => import("@/pages/backoffice/BackofficeAuditoriaPage"),
 );
+const BackofficeQrPage_lazy = lazy(
+  () => import("@/pages/backoffice/BackofficeQrPage"),
+);
 const BackofficePagosPage_lazy = lazy(
   () => import("@/pages/backoffice/BackofficePagosPage"),
 );
@@ -961,6 +964,18 @@ function App() {
                                       fallback={<BackofficePageSkeleton />}
                                     >
                                       <BackofficeAuditoriaPage_lazy />
+                                    </Suspense>
+                                  </BackofficeProtectedRoute>
+                                }
+                              />
+                              <Route
+                                path="/backoffice/qr"
+                                element={
+                                  <BackofficeProtectedRoute section="qr">
+                                    <Suspense
+                                      fallback={<BackofficePageSkeleton />}
+                                    >
+                                      <BackofficeQrPage_lazy />
                                     </Suspense>
                                   </BackofficeProtectedRoute>
                                 }
