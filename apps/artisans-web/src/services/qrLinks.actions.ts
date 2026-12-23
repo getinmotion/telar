@@ -26,6 +26,7 @@ export interface QrStats {
   byCode: { code: string; count: number }[];
   byDevice: { deviceType: string; os: string; count: number }[];
   byCity: { city: string; region: string; country: string; count: number }[];
+  byEvent: { code: string; eventType: string; count: number }[];
 }
 
 export async function getQrLinks(): Promise<QrLink[]> {
