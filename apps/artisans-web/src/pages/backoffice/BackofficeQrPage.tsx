@@ -63,6 +63,17 @@ const OS_LABELS: Record<string, string> = {
   desconocido: 'Desconocido',
 };
 
+const EVENT_LABELS: Record<string, string> = {
+  workshop_click: 'Conoce el taller',
+  product_click: 'Ver la pieza en Telar',
+  catalog_click: 'Explora el catálogo',
+  partnership_click: 'Cómo apoyar a los talleres',
+  contact_click: 'Conversemos (correo)',
+};
+
+const isDirectPage = (link: QrLink) =>
+  link.destinationUrl.replace(/\/+$/, '').endsWith(`/q/${link.code}`);
+
 const toInputDate = (date: Date) => {
   const local = new Date(date.getTime() - date.getTimezoneOffset() * 60_000);
   return local.toISOString().slice(0, 10);
@@ -161,6 +172,9 @@ const QrLinkRow: React.FC<QrLinkRowProps> = ({ link, saving, onSave }) => {
       <TableCell className="align-top">
         <div className="font-mono text-sm font-semibold text-foreground">{link.code}</div>
         {link.label && <div className="mt-1 text-xs text-muted-foreground">{link.label}</div>}
+        {isDirectPage(link) && (
+          <Badge variant="secondary" className="mt-1">Página directa</Badge>
+        )}
       </TableCell>
       <TableCell className="align-top">
         <div className="flex items-center gap-1">
@@ -183,7 +197,13 @@ const QrLinkRow: React.FC<QrLinkRowProps> = ({ link, saving, onSave }) => {
               onChange={(e) => setDestination(e.target.value)}
               aria-label={`Destino de ${link.code}`}
               className="h-9 text-xs"
+              disabled={isDirectPage(link)}
             />
+            {isDirectPage(link) && (
+              <p className="mt-1 text-xs text-muted-foreground">
+                Se sirve en su propia URL corta (sin redirección); el destino no se edita aquí.
+              </p>
+            )}
             {dirty && !valid && (
               <p className="mt-1 text-xs text-destructive">Ingresa una URL válida con https://</p>
             )}
@@ -442,6 +462,30 @@ const BackofficeQrPage: React.FC = () => {
                   </BarChart>
                 </ResponsiveContainer>
               </div>
+
+              {stats.byEvent.length > 0 && (
+                <div>
+                  <p className="mb-2 text-sm font-semibold text-foreground">Clics en páginas de QR</p>
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>Código</TableHead>
+                        <TableHead>Acción</TableHead>
+                        <TableHead className="text-right">Clics</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {stats.byEvent.map((row) => (
+                        <TableRow key={`${row.code}-${row.eventType}`}>
+                          <TableCell className="font-mono text-xs">{row.code}</TableCell>
+                          <TableCell className="text-xs">{EVENT_LABELS[row.eventType] ?? row.eventType}</TableCell>
+                          <TableCell className="text-right tabular-nums">{row.count}</TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </div>
+              )}
 
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
                 <div>

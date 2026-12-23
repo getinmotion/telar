@@ -1,0 +1,282 @@
+.gift-passport {
+  --ink: #352720;
+  --muted: #725b4b;
+  --paper: #fcf9f2;
+  --line: #cab7a4;
+  --accent: #7b4b34;
+  --deep: #493327;
+  display: flow-root;
+  min-height: 100vh;
+  background: #eee7dc;
+  color: var(--ink);
+  font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.gift-passport *,
+.gift-passport *::before,
+.gift-passport *::after {
+  box-sizing: border-box;
+}
+
+.gift-passport main {
+  max-width: 750px;
+  margin: 22px auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 40px 52px 30px;
+  box-shadow: 0 8px 35px #3e2b1912;
+}
+
+.gift-passport header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 13px;
+  gap: 12px;
+}
+
+.gift-passport .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+}
+
+.gift-passport .wordmark-icon {
+  width: 31px;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+
+.gift-passport .wordmark-word {
+  width: 54px;
+  height: auto;
+}
+
+.gift-passport .kicker,
+.gift-passport .overline {
+  font-size: 0.72rem;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.gift-passport .hero {
+  padding: 36px 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.gift-passport h1,
+.gift-passport h2,
+.gift-passport h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.17;
+  margin: 0 0 0.55em;
+  color: var(--ink);
+}
+
+.gift-passport h1 {
+  font-size: clamp(2.65rem, 7vw, 4rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+
+.gift-passport h2 {
+  font-size: 2rem;
+  font-weight: 500;
+}
+
+.gift-passport h3 {
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.gift-passport .sub {
+  font-family: Georgia, serif;
+  font-style: italic;
+  color: var(--muted);
+  font-size: 1.27rem;
+  margin: 0.5em 0 1.25em;
+}
+
+.gift-passport p {
+  margin: 0.6em 0 1em;
+}
+
+.gift-passport strong {
+  font-weight: 700;
+}
+
+.gift-passport .section {
+  padding: 29px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.gift-passport .piece {
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+}
+
+.gift-passport .piece:first-of-type {
+  border-top: 0;
+  padding-top: 7px;
+}
+
+.gift-passport .piece:last-child {
+  padding-bottom: 0;
+}
+
+.gift-passport .place {
+  color: var(--muted);
+  font-size: 0.93rem;
+  margin: -0.25em 0 0.8em;
+}
+
+.gift-passport .facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.gift-passport .fact {
+  padding: 13px;
+  border: 1px solid var(--line);
+  font-size: 0.91rem;
+}
+
+.gift-passport .fact strong {
+  display: block;
+}
+
+.gift-passport .footnote {
+  font-size: 0.83rem;
+  color: var(--muted);
+}
+
+.gift-passport a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.gift-passport a:focus-visible,
+.gift-passport button:focus-visible {
+  outline: 3px solid #b48852;
+  outline-offset: 4px;
+}
+
+.gift-passport .origin {
+  border-left: 3px solid var(--accent);
+  padding: 4px 0 4px 19px;
+  font-family: Georgia, serif;
+  font-size: 1.28rem;
+  line-height: 1.5;
+}
+
+.gift-passport .activation {
+  border: 1px solid var(--line);
+  background: #f6efe5;
+  padding: 22px;
+  margin-top: 23px;
+}
+
+.gift-passport .btn {
+  min-height: 46px;
+  background: var(--deep);
+  color: #fff;
+  border: 1px solid var(--deep);
+  font: 600 0.94rem system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  padding: 12px 17px;
+  border-radius: 3px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-align: center;
+}
+
+.gift-passport .btn.secondary {
+  background: transparent;
+  color: var(--deep);
+  border-color: var(--deep);
+}
+
+.gift-passport .action {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 0;
+  border-top: 1px solid #d7c6b4;
+}
+
+.gift-passport .action p {
+  margin: 0 0 8px;
+}
+
+.gift-passport .action a.btn {
+  align-self: flex-start;
+}
+
+.gift-passport .impact {
+  background: #eee3d3;
+  margin: 26px -24px 0;
+  padding: 28px 24px;
+  border: 1px solid #d1baa0;
+}
+
+.gift-passport .impact h2 {
+  max-width: 22ch;
+}
+
+.gift-passport .impact .action:first-of-type {
+  border-top: 0;
+}
+
+.gift-passport footer {
+  padding-top: 26px;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.gift-passport .links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+@media (max-width: 560px) {
+  .gift-passport main {
+    margin: 0;
+    border: 0;
+    padding: 22px 21px;
+    box-shadow: none;
+  }
+
+  .gift-passport .hero {
+    padding-top: 29px;
+  }
+
+  .gift-passport .impact {
+    margin: 24px 0 0;
+    padding: 20px;
+  }
+
+  .gift-passport .facts {
+    grid-template-columns: 1fr;
+  }
+
+  .gift-passport .action a.btn {
+    width: 100%;
+  }
+
+  .gift-passport h2 {
+    font-size: 1.75rem;
+  }
+}
