@@ -64,6 +64,49 @@ export class QrLinksController {
     res.redirect(HttpStatus.FOUND, destination);
   }
 
+  @Post('scan/:code')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiOperation({
+    summary:
+      'Registrar la visita a una página de QR servida directamente (público)',
+    description:
+      'Para códigos cuya página se sirve en la misma URL corta sin redirección (por ejemplo ta01). Registra el escaneo sin almacenar la IP. Ignora códigos inexistentes.',
+  })
+  @ApiParam({ name: 'code', description: 'Código corto', example: 'ta01' })
+  @ApiResponse({ status: 204, description: 'Visita registrada' })
+  async registerPageView(
+    @Param('code') code: string,
+    @Req() req: Request,
+  ): Promise<void> {
+    await this.qrLinksService.registerPageView(code, {
+      userAgent: req.headers['user-agent'],
+      forwardedFor: req.headers['x-forwarded-for'],
+      remoteAddress: req.socket?.remoteAddress,
+    });
+  }
+
+  @Post('events/:code/:eventType')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiOperation({
+    summary: 'Registrar un clic agregado en una página de QR (público)',
+    description:
+      'Guarda solo código, tipo de evento y fecha. Sin datos personales. Ignora códigos inexistentes.',
+  })
+  @ApiParam({ name: 'code', description: 'Código corto', example: 'ta01' })
+  @ApiParam({
+    name: 'eventType',
+    description: 'Tipo de evento',
+    example: 'product_click',
+  })
+  @ApiResponse({ status: 204, description: 'Evento registrado' })
+  @ApiResponse({ status: 400, description: 'Tipo de evento inválido' })
+  async registerEvent(
+    @Param('code') code: string,
+    @Param('eventType') eventType: string,
+  ): Promise<void> {
+    await this.qrLinksService.registerEvent(code, eventType);
+  }
+
   @Get('stats')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(...QR_ADMIN_ROLES)

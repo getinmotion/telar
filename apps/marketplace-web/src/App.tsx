@@ -64,6 +64,7 @@ import { CertificateRegistrationPage } from "./pages/product-identity";
 import CacaoParaDosPassport from "./pages/addi/CacaoParaDosPassport";
 import KitViajeroPassport from "./pages/addi/KitViajeroPassport";
 import QrRedirect from "./pages/QrRedirect";
+import AretesColaLargaAzulPassport from "./pages/regalos/AretesColaLargaAzulPassport";
 
 const queryClient = new QueryClient();
 
@@ -143,6 +144,7 @@ const App = () => (
                         <Route path="/auth/google/callback" element={<GoogleAuthCallback />} />
                         <Route path="/reset-password" element={<ResetPassword />} />
                         <Route path="/certificate/register" element={<CertificateRegistrationPage />} />
+                        <Route path="/q/ta01" element={<AretesColaLargaAzulPassport />} />
                         <Route path="/q/:code" element={<QrRedirect />} />
                         <Route path="/pasaportes/addi/cacao-para-dos" element={<CacaoParaDosPassport />} />
                         <Route path="/pasaportes/addi/kit-viajero" element={<KitViajeroPassport />} />
